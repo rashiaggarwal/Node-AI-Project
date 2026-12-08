@@ -1,0 +1,19 @@
+{
+  "scripts": {
+    "prisma": "prisma",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^7.10.1",
+    "bullmq": "^6.7.6",
+    "ioredis": "^6.0.0",
+    "openai": "^7.53.0"
+  },
+  "devDependencies": {
+    "@prisma/sdk": "^3.15.2",
+    "cross-env": "^10.1.0",
+    "jest": "^30.5.2",
+    "prisma": "^8.0.0-rc.33",
+    "supertest": "^7.3.2"
+  }
+}

@@ -1,0 +1,42 @@
+datasource db {
+    provider = "postgresql"
+}
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+model User {
+    id                  String          @id @default(uuid())
+    email               String          @unique
+    passwordHash        String   
+    createdAt           DateTime        @default(now())
+    updatedAt           DateTime        @updatedAt
+    refreshTokens       RefreshToken[]
+    aiLogs              AILog[]         // ◄--- This now successfully resolves to the AILog model below
+
+    @@index([email])
+}
+
+model RefreshToken {
+    id                  String          @id @default(uuid())
+    token               String          @unique
+    userId              String   
+    user                User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+    revoked             Boolean         @default(false)
+    expiresAt           DateTime
+    createdAt           DateTime        @default(now())
+
+    @@index([token])
+}
+
+// ◄--- Changed "model RefreshToken" to "model AILog" here
+model AILog {
+    id                  String          @id @default(uuid())
+    prompt              String          
+    intent              String   
+    user                User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+    confidence          Float
+    userId              String
+    createdAt           DateTime        @default(now())
+}
